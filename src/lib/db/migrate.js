@@ -363,8 +363,8 @@ export async function migrateFromLocalSqlite(localAdapter, remoteAdapter) {
     }
     for (const row of await localAdapter.all(`SELECT * FROM apiKeys`)) {
       await remoteAdapter.run(
-        `INSERT INTO apiKeys(id, key, name, machineId, isActive, createdAt) VALUES(?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET key=excluded.key, name=excluded.name, machineId=excluded.machineId, isActive=excluded.isActive`,
-        [row.id, row.key, row.name, row.machineId, row.isActive, row.createdAt]
+        `INSERT INTO apiKeys(id, key, name, machineId, isActive, createdAt, accessRestricted, accessAllow) VALUES(?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET key=excluded.key, name=excluded.name, machineId=excluded.machineId, isActive=excluded.isActive, accessRestricted=excluded.accessRestricted, accessAllow=excluded.accessAllow`,
+        [row.id, row.key, row.name, row.machineId, row.isActive, row.createdAt, row.accessRestricted ?? 0, row.accessAllow ?? null]
       );
     }
     for (const row of await localAdapter.all(`SELECT * FROM combos`)) {
